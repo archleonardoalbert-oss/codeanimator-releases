@@ -17,8 +17,7 @@ No es una simulación: tu código se ejecuta de verdad, y CodeAnimator lo ejecut
 ## Instalar
 
 - **Visual Studio Code:** busca **CodeAnimator** en la vista de Extensiones, o ábrela en el [Marketplace](https://marketplace.visualstudio.com/items?itemName=leonardo-albert.codeanimator).
-- **VSCodium, Cursor, Windsurf y otros editores con Open VSX:** busca **CodeAnimator** en Extensiones, o en [Open VSX](https://open-vsx.org/extension/leonardo-albert/codeanimator).
-- **A mano:** descarga el `.vsix` de la [última versión](../../releases/latest) y, en Extensiones, pulsa **···** → **Instalar desde VSIX…**
+- **A mano (también en otros editores compatibles):** descarga el `.vsix` de la [última versión](../../releases/latest) y, en Extensiones, pulsa **···** → **Instalar desde VSIX…**
 
 ---
 

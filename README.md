@@ -10,10 +10,9 @@
 
 **VSCodium, Cursor, Windsurf, Gitpod and other editors that use Open VSX:** search for **CodeAnimator** in the Extensions view ([Open VSX page](https://open-vsx.org/extension/leonardo-albert/codeanimator)).
 
-**Visual Studio Code:**
-1. Download the latest `codeanimator-x.y.z.vsix` from [Releases](../../releases/latest).
-2. In VS Code open the Extensions view, click **···** (top right) and choose **Install from VSIX…**.
-3. Pick the downloaded file. To update, repeat with the new version.
+**Visual Studio Code:** search for **CodeAnimator** in the Extensions view, or open it in the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=leonardo-albert.codeanimator).
+
+**Offline / manual install:** download `codeanimator-x.y.z.vsix` from [Releases](../../releases/latest), then in the Extensions view click **···** → **Install from VSIX…**.
 
 **Requirements:** Python 3.12 or newer (the interpreter of the Python extension is used if installed, otherwise `python3`). Developed and tested on Linux.
 
@@ -35,10 +34,9 @@ Extensión de VS Code que anima la **ejecución real** de una función de Python
 
 **VSCodium, Cursor, Windsurf, Gitpod y otros editores que usan Open VSX:** busca **CodeAnimator** en la vista de Extensiones ([página en Open VSX](https://open-vsx.org/extension/leonardo-albert/codeanimator)).
 
-**Visual Studio Code:**
-1. Descarga el último `codeanimator-x.y.z.vsix` de [Releases](../../releases/latest).
-2. En VS Code, abre Extensiones, pulsa **···** (arriba a la derecha) y elige **Install from VSIX…** («Instalar desde VSIX…»).
-3. Elige el archivo descargado. Para actualizar, repite con la versión nueva.
+**Visual Studio Code:** busca **CodeAnimator** en la vista de Extensiones, o ábrela en el [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=leonardo-albert.codeanimator).
+
+**Sin conexión o a mano:** descarga `codeanimator-x.y.z.vsix` de [Releases](../../releases/latest) y, en Extensiones, pulsa **···** → **Install from VSIX…** («Instalar desde VSIX…»).
 
 **Requisitos:** Python 3.12 o superior (se usa el intérprete de la extensión de Python si está instalada; si no, `python3`). Desarrollada y probada en Linux.
 

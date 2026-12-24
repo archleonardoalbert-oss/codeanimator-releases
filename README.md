@@ -4,7 +4,7 @@
 
 **Mira cómo se ejecuta tu código de Python.** Elige una función, dale una entrada y CodeAnimator te enseña su ejecución real, paso a paso: las llamadas, tus datos, la línea que se ejecuta, las variables y la salida.
 
-[![Un árbol binario que se construye paso a paso: a la izquierda el código, en el centro el árbol y a la derecha las llamadas](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/portada.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/portada.mp4)
+[![Un árbol binario que se construye paso a paso: a la izquierda el código, en el centro el árbol y a la derecha las llamadas](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/portada.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/portada.mp4)
 
 No es una simulación: tu código se ejecuta de verdad, y CodeAnimator lo ejecuta una segunda vez sin observarlo para comprobar que lo que ves es lo que ocurre (**✓ verificado**).
 
@@ -28,13 +28,15 @@ No es una simulación: tu código se ejecuta de verdad, y CodeAnimator lo ejecut
 
 No hay que instalar ninguna biblioteca ni cambiar tu código.
 
+Tu función se ejecuta en la carpeta de su archivo, así que `open("datos.txt")` encuentra lo que tengas al lado.
+
 > ⚠️ **Tu función se ejecuta de verdad.** Si borra archivos, envía correos o escribe en una base de datos, lo hará también al animarla.
 
 ---
 
 ## 1. Tu primera animación
 
-[![Pulsar el botón de animar, elegir la función, escribir sus argumentos y ver la animación](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/primera-animacion.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/primera-animacion.mp4)
+[![Pulsar el botón de animar, elegir la función, escribir sus argumentos y ver la animación](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/primera-animacion.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/primera-animacion.mp4)
 
 1. Abre un archivo `.py` y pulsa **▶** arriba a la derecha del editor. También puedes usar la paleta (`Ctrl+Shift+P`, en Mac `Cmd+Shift+P`) y escribir **Code Animator: Animar**.
 2. Elige la función.
@@ -73,7 +75,7 @@ La primera vez, una guía de 5 pasos te presenta cada zona. Se repite con el bot
 
 ## 2. Muévete por la ejecución
 
-[![Reproducir, avanzar y retroceder, arrastrar la línea de tiempo, saltar a una llamada y usar el modo simplificado](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/moverse.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/moverse.mp4)
+[![Reproducir, avanzar y retroceder, arrastrar la línea de tiempo, saltar a una llamada y usar el modo simplificado](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/moverse.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/moverse.mp4)
 
 | Tecla | Qué hace |
 |---|---|
@@ -102,7 +104,7 @@ Para programas muy largos activa **⚡ solo paradas**: graba únicamente esas pa
 
 ## 3. Dibuja tus datos como lo que son
 
-[![Escribir # @ encima de una variable, elegir grafo y ver el diccionario dibujado como un grafo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/estructuras.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/estructuras.mp4)
+[![Escribir # @ encima de una variable, elegir grafo y ver el diccionario dibujado como un grafo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/estructuras.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/estructuras.mp4)
 
 Un diccionario puede ser un grafo, y una lista, un montículo. Díselo con un comentario **encima de la variable**:
 
@@ -134,7 +136,7 @@ No hace falta memorizar nada: escribe `# @` y VS Code sugiere las estructuras, p
 
 ## 4. Programas que preguntan: `input()`
 
-[![El programa pregunta un número, la animación espera, se escribe la respuesta y el programa continúa](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/entrada.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/entrada.mp4)
+[![El programa pregunta un número, la animación espera, se escribe la respuesta y el programa continúa](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/entrada.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/entrada.mp4)
 
 La animación empieza **mientras el programa corre**. Cuando llega a un `input()`, aparece una caja con la pregunta: escribe y pulsa Enter. `Ctrl+D` envía «fin de la entrada».
 
@@ -146,7 +148,7 @@ La animación empieza **mientras el programa corre**. Cuando llega a un `input()
 
 ## 5. Dibuja tus propias clases: `__viz__`
 
-[![Insertar __viz__ en una clase desde la paleta, convertir la vida en una barra y ver la ficha cambiar](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/tus-clases.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/tus-clases.mp4)
+[![Insertar __viz__ en una clase desde la paleta, convertir la vida en una barra y ver la ficha cambiar](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/tus-clases.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/tus-clases.mp4)
 
 1. Pon el cursor dentro de tu clase.
 2. Abre la paleta (`Ctrl+Shift+P`) y elige **Code Animator: Insertar `__viz__` en esta clase**.
@@ -172,7 +174,7 @@ Todo lo que ves aquí son clases normales de Python con un método `__viz__`. Ca
 
 #### Torres de Hanói · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/hanoi.py)
 
-[![Las torres de Hanói resolviéndose: los discos de colores viajan de una torre a otra](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/hanoi.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/hanoi.mp4)
+[![Las torres de Hanói resolviéndose: los discos de colores viajan de una torre a otra](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/hanoi.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/hanoi.mp4)
 
 La recursión más famosa, con cada disco viajando por el aire. El truco está en la **clave**: al decir `clave=f"disco{n}"`, CodeAnimator sabe que es el mismo disco y lo mueve en vez de borrarlo y volverlo a dibujar.
 
@@ -185,37 +187,37 @@ def disco(n, torre, y):
 
 #### Quicksort · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/barras.py)
 
-[![Quicksort con barras de colores: el pivote en rosa, lo que se compara en ámbar y lo ya colocado en verde](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/barras.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/barras.mp4)
+[![Quicksort con barras de colores: el pivote en rosa, lo que se compara en ámbar y lo ya colocado en verde](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/barras.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/barras.mp4)
 
 El pivote en rosa, lo que se compara en ámbar y lo que ya está en su sitio en verde. Lo que queda fuera del tramo actual se atenúa: así se ve la idea de «divide y vencerás».
 
 #### Sistema solar · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/solar.py)
 
-[![El Sol, cuatro planetas y un cometa que acelera al acercarse, con sus estelas](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/solar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/solar.mp4)
+[![El Sol, cuatro planetas y un cometa que acelera al acercarse, con sus estelas](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/solar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/solar.mp4)
 
 Gravedad de Newton calculada de verdad. Fíjate en el cometa: acelera al pasar junto al Sol y su cola siempre apunta hacia fuera.
 
 #### Atasco en una rotonda · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/trafico.py)
 
-[![Coches de colores en una rotonda donde se forma un atasco que viaja hacia atrás](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/trafico.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/trafico.mp4)
+[![Coches de colores en una rotonda donde se forma un atasco que viaja hacia atrás](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/trafico.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/trafico.mp4)
 
 Los coches avanzan, pero el atasco viaja hacia atrás. El color indica la velocidad: del rojo, parado, al verde.
 
 #### Incendio forestal · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/incendio.py)
 
-[![Un bosque que se quema empujado por el viento, con lluvia y una gráfica en directo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/incendio.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/incendio.mp4)
+[![Un bosque que se quema empujado por el viento, con lluvia y una gráfica en directo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/incendio.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/incendio.mp4)
 
 Cada parcela decide según sus vecinas. El viento empuja el fuego, la lluvia lo apaga y una gráfica cuenta los árboles que quedan.
 
 #### Conejos y zorros · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/ecosistema.py)
 
-[![Un ecosistema de conejos y zorros que evoluciona día a día](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/ecosistema.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/ecosistema.mp4)
+[![Un ecosistema de conejos y zorros que evoluciona día a día](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/ecosistema.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/ecosistema.mp4)
 
 Presas, depredadores y hierba que vuelve a crecer. Las subidas y bajadas de población aparecen solas.
 
 #### Tres en raya, jugado con el ratón · [código](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/tres_en_raya.py)
 
-[![Una partida de tres en raya contra el programa, pulsando las casillas del dibujo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/jugar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/jugar.mp4)
+[![Una partida de tres en raya contra el programa, pulsando las casillas del dibujo](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/jugar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/jugar.mp4)
 
 Con **`v.boton`**, un clic en tu dibujo responde al `input()` del programa. Sirve para tableros, menús o mapas.
 
@@ -235,7 +237,7 @@ Con **`v.boton`**, un clic en tu dibujo responde al `input()` del programa. Sirv
 
 ## 6. Compara dos entradas
 
-[![Comparar dos listas distintas y saltar al paso exacto en que el programa se comporta de otra forma](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/comparar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/comparar.mp4)
+[![Comparar dos listas distintas y saltar al paso exacto en que el programa se comporta de otra forma](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/comparar.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/comparar.mp4)
 
 ¿Con una entrada funciona y con otra no? Pulsa **⚖ Comparar**, escribe la segunda entrada y Enter.
 
@@ -248,17 +250,21 @@ Con **`v.boton`**, un clic en tu dibujo responde al `input()` del programa. Sirv
 
 ## 7. Operaciones y complejidad
 
-[![Ver las operaciones contadas y estimar la complejidad de un algoritmo con una gráfica](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.1/complejidad.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.1/complejidad.mp4)
+[![Ver las operaciones contadas y estimar la complejidad de un algoritmo con una gráfica](https://raw.githubusercontent.com/archleonardoalbert-oss/codeanimator-releases/main/media/0.1.2/complejidad.webp)](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/media/0.1.2/complejidad.mp4)
 
 **Σ ops** cuenta comparaciones, asignaciones, lecturas, escrituras y llamadas, incluido el trabajo interno de funciones como `sorted` o `heapq`. Cada cifra es exacta o lleva su aviso: **≈ referencia** si es aproximada, **⚠ sin contar** si no se puede medir.
 
 Para **estimar la complejidad**:
 
 1. Pulsa **✎ Cambiar** y después **📈**.
-2. Escribe cada argumento en función de `n`, por ejemplo `list(range(n, 0, -1))`.
+2. Di qué es `n` escribiendo la entrada con él. Para una lista de `n` elementos basta un clic en **al azar**, **ordenados** o **al revés**. También puedes escribir la tuya: `[0] * n`, `"a" * n`, `[[1] * n for _ in range(n)]`…
 3. Pulsa **📈 Estimar complejidad**.
 
-La función se ejecuta con `n = 4, 8, 16…` (hasta 1024 o 45 segundos) y el panel ajusta la curva que mejor encaja, de `O(1)` a `O(2ⁿ)`. Es una estimación **para la entrada que escribas**: si buscas el peor caso, escribe el peor caso.
+La función se ejecuta con `n = 4, 8, 16…` (hasta 1024, o lo que quepa en 45 segundos) y el panel busca la curva que encaja: `O(1)`, `O(log n)`, `O(√n)`, `O(n)`, `O(n log n)`, `O(n²)`, `O(n³)`, `O(2ⁿ)`, `O(n!)`… o el exponente que salga de los datos, como `O(n¹·⁶)`.
+
+- **Si no está claro, te lo dice.** Verás «quizá» y cuánto se desvía lo medido, en vez de una respuesta inventada.
+- **Es una estimación para la entrada que escribas:** si buscas el peor caso, escribe el peor caso. Insertar en un árbol binario, por ejemplo, da `O(n log n)` al azar y `O(n²)` con la lista ordenada.
+- **No la usa con funciones que escriben archivos o usan la red:** habría que ejecutarlas muchas veces.
 
 ---
 

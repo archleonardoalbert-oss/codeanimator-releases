@@ -2,43 +2,45 @@
 
 # CodeAnimator
 
-CodeAnimator ejecuta una función de Python y te deja verla por dentro: por qué línea va, cuánto vale cada variable, qué llamadas siguen abiertas y cómo están tus datos. Se maneja como un vídeo. Puedes pararlo, volver atrás y quedarte en el momento que te interese.
+*[Leer en español](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/LEEME.md)*
 
-[![Un árbol binario que se va construyendo: a la izquierda el código, en el centro el árbol y a la derecha las variables, la pila y las llamadas](media/0.4.1/portada.webp)](media/0.4.1/portada.mp4)
+CodeAnimator runs a Python function and lets you see it from the inside: which line it is on, what each variable is worth, which calls are still open and what your data looks like. You handle it like a video. You can pause it, go back, and stay at the moment that interests you.
 
-La hice para estudiar algoritmos y para encontrar errores sin llenar el código de `print`. Se parece a un depurador, pero aquí se puede ir hacia atrás y los datos se dibujan: un árbol se ve como un árbol, y no como una lista de atributos que hay que ir abriendo uno a uno.
+[![A binary tree being built: the code on the left, the tree in the center, and the variables, the stack and the calls on the right](media/0.5.0/en/portada.webp)](media/0.5.0/en/portada.mp4)
 
-Cada apartado de esta página cuenta qué hace una parte de la extensión, la enseña en un vídeo con un caso real y explica por qué funciona así. Si tiene inconvenientes, también están. Con los dos primeros ya puedes trabajar; el resto está para cuando te haga falta.
+I made it to study algorithms and to find bugs without filling the code with `print`. It is similar to a debugger, except that here you can go backwards and the data is drawn: a tree looks like a tree, and not like a list of attributes you have to open one by one.
 
-**Empezar:** [Antes de empezar](#antes-de-empezar) · [Animar desde el editor](#animar-desde-el-editor) · [Elegir los valores](#elegir-los-valores) · [Programas enteros](#programas-enteros)
+Each section of this page tells you what one part of the extension does, shows it in a video with a real case and explains why it works that way. If it has drawbacks, they are here too. The first two are enough to start working; the rest is there for when you need it.
 
-**Leer la animación:** [El panel](#el-panel) · [Moverse por los pasos](#moverse-por-los-pasos) · [Modo simplificado](#modo-simplificado) · [Grafos, colas y otras estructuras](#grafos-colas-y-otras-estructuras) · [Dibujar tus propias clases](#dibujar-tus-propias-clases)
+**Getting started:** [Before you start](#before-you-start) · [Animating from the editor](#animating-from-the-editor) · [Choosing the values](#choosing-the-values) · [Whole programs](#whole-programs)
 
-**Buscar problemas:** [Cuando el programa falla](#cuando-el-programa-falla) · [Comparar dos entradas](#comparar-dos-entradas) · [Medir la complejidad](#medir-la-complejidad)
+**Reading the animation:** [The panel](#the-panel) · [Moving through the steps](#moving-through-the-steps) · [Simplified mode](#simplified-mode) · [Graphs, queues and other structures](#graphs-queues-and-other-structures) · [Drawing your own classes](#drawing-your-own-classes)
 
-**Casos especiales:** [Programas que usan input](#programas-que-usan-input) · [Generadores y async](#generadores-y-async) · [Exportar a HTML](#exportar-a-html) · [Verificar lo que ves](#verificar-lo-que-ves)
+**Finding problems:** [When the program fails](#when-the-program-fails) · [Comparing two inputs](#comparing-two-inputs) · [Measuring complexity](#measuring-complexity)
 
-**Consulta:** [Teclas](#teclas) · [Comentarios](#comentarios) · [Avisos](#avisos) · [Ajustes](#ajustes) · [Problemas frecuentes](#problemas-frecuentes) · [Lo que no hace](#lo-que-no-hace)
+**Special cases:** [Programs that use input](#programs-that-use-input) · [Generators and async](#generators-and-async) · [Exporting to HTML](#exporting-to-html) · [Verifying what you see](#verifying-what-you-see)
 
-## Instalar
+**Reference:** [Keys](#keys) · [Comments](#comments) · [Warnings](#warnings) · [Settings](#settings) · [Common problems](#common-problems) · [What it does not do](#what-it-does-not-do)
 
-- **Visual Studio Code:** busca **CodeAnimator** en la vista de Extensiones, o ábrela en el [Marketplace](https://marketplace.visualstudio.com/items?itemName=leonardo-albert.codeanimator).
-- **A mano (también en otros editores compatibles):** descarga el `.vsix` de la [última versión](../../releases/latest) y, en Extensiones, pulsa **···** → **Instalar desde VSIX…**
+## Install
 
-## Antes de empezar
+- **Visual Studio Code:** search for **CodeAnimator** in the Extensions view, or open it in the [Marketplace](https://marketplace.visualstudio.com/items?itemName=leonardo-albert.codeanimator).
+- **By hand (also in other compatible editors):** download the `.vsix` of the [latest version](../../releases/latest) and, in Extensions, press **···** → **Install from VSIX…**
 
-Necesitas Python 3.12, 3.13 o 3.14. La extensión se apoya en una forma de observar programas que Python incorporó en la 3.12, así que con versiones anteriores no funciona. Usa el intérprete que tengas elegido en la extensión de Python y, si no la tienes, `python3`. No instala bibliotecas ni modifica tus archivos.
+## Before you start
 
-Abre en VS Code la carpeta de tu proyecto (*Archivo → Abrir carpeta*), para que encuentre también los módulos que importas.
+You need Python 3.12, 3.13 or 3.14. The extension relies on a way of observing programs that Python added in 3.12, so it does not work with earlier versions. It uses the interpreter you have chosen in the Python extension and, if you do not have it, `python3`. It does not install libraries or modify your files.
 
-Ten presente que **tu función se ejecuta de verdad**. Si borra archivos, manda correos o escribe en una base de datos, también lo hará al animarla.
+Open the folder of your project in VS Code (*File → Open Folder*), so that it also finds the modules you import.
 
-Si no tienes nada a mano, guarda esto en un archivo `.py` y pulsa el botón que saldrá encima de `ordenar`:
+Keep in mind that **your function really runs**. If it deletes files, sends emails or writes to a database, it will also do so when you animate it.
+
+If you have nothing at hand, save this in a `.py` file and press the button that will appear above `bubble_sort`:
 
 ```python
-# Función: ordenar     a = [5, 2, 8, 1, 9, 3]
+# Function: bubble_sort     a = [5, 2, 8, 1, 9, 3]
 
-def ordenar(a):
+def bubble_sort(a):
     for i in range(len(a)):
         for j in range(len(a) - 1 - i):
             if a[j] > a[j + 1]:
@@ -46,415 +48,415 @@ def ordenar(a):
     return a
 ```
 
-## Animar desde el editor
+The panel, the messages and this documentation are in Spanish if your VS Code is in Spanish, and in English with any other language. There is nothing to set up. **Code Animator: Open the documentation** shows this page inside VS Code.
 
-Encima de cada función y de cada método hay un botón con la llamada que va a hacer, por ejemplo **▶ Animar buscar([3, 8, 12], 8)**. Al pulsarlo se abre la animación. El de al lado, **Con otros valores…**, sirve para elegirlos tú.
+## Animating from the editor
 
-En el vídeo hay una búsqueda binaria recién escrita. La pruebo con un número que está en la lista y después con uno que no está.
+Above every function and every method there is a button with the call it is going to make, for example **▶ Animate search([3, 8, 12], 8)**. Press it and the animation opens. The one next to it, **With other values…**, lets you choose them yourself.
 
-[![Una búsqueda binaria animada desde el botón del editor, primero con un número que está en la lista y después con otro que no](media/0.4.1/desde-el-editor.jpg)](media/0.4.1/desde-el-editor.mp4)
+In the video there is a binary search I have just written. I try it with a number that is in the list, and then with one that is not.
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![A binary search animated from the button in the editor, first with a number that is in the list and then with one that is not](media/0.5.0/en/desde-el-editor.jpg)](media/0.5.0/en/desde-el-editor.mp4)
 
-Lo normal es querer animar la función que estás escribiendo, y varias veces seguidas. Por eso el botón está en el propio código, dice lo que va a ejecutar antes de que lo pulses y recuerda los últimos valores que usaste. Si nunca has animado esa función, toma los que haya apuntados en el archivo con un comentario `# Función:` como el de arriba; si no hay ninguno, propone unos que encajen con lo que la función hace con cada parámetro.
+<sub>Click the image to watch the video.</sub>
 
-Si dejas la animación abierta y guardas cambios en el archivo, se rehace sola y se queda en el paso donde estaba.
+What you usually want is to animate the function you are writing, several times in a row. That is why the button is in the code itself, says what it is going to run before you press it, and remembers the last values you used. If you have never animated that function, it takes the ones written in the file with a `# Function:` comment like the one above; if there are none, it proposes some that fit what the function does with each parameter.
 
-**Inconvenientes.** Los valores propuestos no siempre sirven. Una función que espera algo muy concreto, como un tablero con cierta forma, puede fallar con ellos, y entonces tienes que escribirlos tú. Además, en un archivo con muchas funciones cortas tanto botón puede molestar: con el ajuste `codeAnimator.botonesEnElCodigo` salen solo en la función donde está el cursor, o no salen.
+If you leave the animation open and save changes to the file, it is made again on its own and stays at the step where it was.
 
-## Elegir los valores
+**Drawbacks.** The proposed values are not always useful. A function that expects something very specific, such as a board with a certain shape, may fail with them, and then you have to write them yourself. Also, in a file with many short functions so many buttons can get in the way: with the setting `codeAnimator.codeButtons` they appear only on the function where the cursor is, or not at all.
 
-El lanzador es la ventana donde decides qué se ejecuta y con qué. Se abre con **Con otros valores…**, con el **▶** de arriba a la derecha del editor, con la tecla `N` desde una animación o con **Code Animator: Animar** en la paleta (`Ctrl+Shift+P`, en Mac `Cmd+Shift+P`). A la izquierda están las funciones, en el centro los parámetros y a la derecha el código exacto que se va a ejecutar. Los valores se escriben como en Python: `[3, 1, 2]`, `"hola"`, `{"a": 1}`, `Nodo(5)`. El buscador de arriba encuentra funciones, métodos y archivos de toda la carpeta.
+## Choosing the values
 
-Con números y listas no tiene mucho misterio. Donde más se agradece es con los objetos. Aquí quiero probar `insertar` sobre un árbol que ya tenga cinco nodos, sin escribir un programa aparte para montarlo:
+The launcher is the window where you decide what runs and with what. Open it with **With other values…**, with the **▶** at the top right of the editor, with the `N` key from an animation, or with **Code Animator: Animate** in the command palette (`Ctrl+Shift+P`, on Mac `Cmd+Shift+P`). The functions are on the left, the parameters in the center, and on the right is the exact code that is going to run. Values are written as in Python: `[3, 1, 2]`, `"hello"`, `{"a": 1}`, `Node(5)`. The search box at the top finds functions, methods and files in the whole folder.
 
-[![Preparar un árbol con cinco valores desde el lanzador, guardar esos valores con un nombre y animar la inserción de uno más](media/0.4.1/valores.jpg)](media/0.4.1/valores.mp4)
+With numbers and lists there is not much to it. Where it helps most is with objects. Here I want to try `insert` on a tree that already has five nodes, without writing a separate program to build it:
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![Preparing a tree with five values in the launcher, saving those values with a name and animating the insertion of one more](media/0.5.0/en/valores.jpg)](media/0.5.0/en/valores.mp4)
 
-Normalmente, para probar una función así hay que escribir unas líneas que construyan el árbol, y borrarlas al terminar. De eso se encarga el menú de cada parámetro. Te deja escribir una expresión, llenar el objeto con una función tuya dándole los valores uno a uno, crear uno nuevo rellenando sus campos, usar lo que devuelve otra función o escribir varias líneas de Python. Todo vale también con funciones y clases de otro archivo de la carpeta, sin escribir el `import`.
+<sub>Click the image to watch the video.</sub>
 
-Lo que ves a la derecha es todo lo que se ejecuta. La línea en rosa es la que se anima y las demás solo preparan los objetos, que aparecen dibujados debajo.
+Normally, to try a function like that you have to write a few lines that build the tree, and delete them when you are done. The menu of each parameter takes care of that. It lets you write an expression, fill the object with one of your functions by giving it the values one by one, create a new one by filling in its fields, use what another function returns, or write several lines of Python. All of it also works with functions and classes from another file in the folder, without writing the `import`.
 
-Junto a cada parámetro pone qué se espera de él, aunque no lo hayas anotado: si la función usa `raiz.clave`, busca cuál de tus clases tiene `clave`. Pasa el ratón por encima y verás de qué línea lo saca. Cuando algo no encaja lo dice antes de animar, con una frase como «insertar usa .clave y este Nodo tiene .val».
+What you see on the right is everything that runs. The line in pink is the one that gets animated; the others only prepare the objects, which appear drawn below.
 
-Tus últimas llamadas quedan abajo para repetirlas, y con **Guardar estos valores** puedes ponerles un nombre.
+Next to each parameter it says what is expected of it, even if you have not annotated it: if the function uses `root.key`, it looks for which of your classes has `key`. Hover over it and you will see which line that comes from. When something does not fit it tells you before animating, with a sentence such as “insert uses .key and this Node has .val”.
 
-**Inconvenientes.** Para dibujarte los objetos hay que crearlos, así que tu código se ejecuta un poco mientras escribes. Si para eso tuviera que escribir un archivo o usar la red, no lo hace hasta que pulses **Animar**, y te avisa.
+Your latest calls stay at the bottom so you can repeat them, and with **Save these values** you can give them a name.
 
-## Programas enteros
+**Drawbacks.** To draw the objects for you, they have to be created, so your code runs a little while you type. If that meant writing a file or using the network, it waits until you press **Animate**, and tells you so.
 
-También puedes animar un archivo completo, de arriba abajo, como si lo lanzaras en la terminal. Está en el lanzador, en **Todo el archivo**, y en el botón que sale encima de `if __name__ == "__main__":`. En **argumentos** va lo que escribirías detrás del nombre del archivo.
+## Whole programs
 
-Este programa lee unas notas de la línea de órdenes, les pone una letra y calcula la media:
+You can also animate a complete file, from top to bottom, as if you ran it in the terminal. It is in the launcher, under **The whole file**, and in the button that appears above `if __name__ == "__main__":`. In **arguments** goes whatever you would write after the name of the file.
 
-[![Animar un programa entero con cuatro notas como argumentos y ver su salida y sus llamadas](media/0.4.1/programa.jpg)](media/0.4.1/programa.mp4)
+This program reads some grades from the command line, gives them a letter and works out the average:
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![Animating a whole program with four grades as arguments, and seeing its output and its calls](media/0.5.0/en/programa.jpg)](media/0.5.0/en/programa.mp4)
 
-Muchos ejercicios no son una función suelta: leen `sys.argv`, preparan cosas y llaman a tres o cuatro funciones. Aquí corren tal cual, sin adaptarlos. El programa se ejecuta en la carpeta de su archivo, de modo que `open("datos.txt")` encuentra lo que tengas al lado.
+<sub>Click the image to watch the video.</sub>
 
-Con los métodos pasa algo parecido. Salen en el lanzador debajo de su clase; primero eliges el objeto y luego lo que recibe el método.
+Many exercises are not a single function: they read `sys.argv`, prepare things and call three or four functions. Here they run as they are, without adapting them. The program runs in the folder of its file, so `open("data.txt")` finds whatever you have next to it.
 
-**Inconvenientes.** Está pensado para programas pequeños. Una aplicación con interfaz gráfica o un servidor dan demasiados pasos para que verlos sirva de algo.
+Something similar happens with methods. They appear in the launcher under their class; first you choose the object, and then what the method receives.
 
-## El panel
+**Drawbacks.** It is meant for small programs. An application with a graphical interface or a server produces too many steps for watching them to be of any use.
 
-La animación tiene el código a la izquierda, una pieza en grande en el centro y otras más pequeñas a la derecha. Abajo están los controles y una frase con lo que hace el paso actual. Hay seis piezas, cada una con su número:
+## The panel
 
-1. **Datos**, con tus listas, diccionarios y objetos. Se ilumina lo que se lee y lo que se escribe.
-2. **Pila**, con las llamadas que siguen abiertas. En grande, cada una enseña sus variables.
-3. **Locales**, con las variables de la llamada actual y lo que acaba de cambiar.
-4. **Llamadas**, un árbol con todas las que ha habido y lo que devolvió cada una.
-5. **Salida**, lo que ha impreso el programa.
-6. **Operaciones**, el recuento de comparaciones, asignaciones, lecturas y demás.
+The animation has the code on the left, one large piece in the center and other smaller ones on the right. At the bottom are the controls and a sentence that says what the current step does. There are six pieces, each with its number:
 
-En el vídeo paro una inserción a medias y la miro desde varias:
+1. **Data**, with your lists, dictionaries and objects. Whatever is read or written lights up.
+2. **Stack**, with the calls that are still open. When it is large, each one shows its variables.
+3. **Locals**, with the variables of the current call and what has just changed.
+4. **Calls**, a tree with every call there has been and what each one returned.
+5. **Output**, what the program has printed.
+6. **Operations**, the count of comparisons, assignments, reads and so on.
 
-[![Llevar la pila, las variables y las llamadas al centro, ampliar una pieza, minimizar otra y cambiar de vista](media/0.4.1/panel.jpg)](media/0.4.1/panel.mp4)
+In the video I stop an insertion halfway and look at it from several of them:
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![Taking the stack, the variables and the calls to the center, enlarging a piece, minimizing another one and changing the view](media/0.5.0/en/panel.jpg)](media/0.5.0/en/panel.mp4)
 
-No siempre interesa lo mismo. Con una recursión quieres ver las llamadas, y con una ordenación, la lista. Tenerlo todo a la vista deja cada cosa demasiado pequeña, así que hay una sola zona grande y tú decides quién la ocupa: pulsa el número de la pieza o su título y se cambia por la que estaba. La animación no se mueve del paso.
+<sub>Click the image to watch the video.</sub>
 
-`F` pone a pantalla completa la pieza que tienes bajo el ratón y `Esc` la devuelve a su sitio. Con **—** se guarda en la barra de abajo, donde esperan también las que todavía no tienen nada que enseñar; un punto naranja avisa de que una ha cambiado, un clic la abre y un doble clic la lleva al centro. Arriba a la derecha hay tres vistas: **Enfoque** deja el código y el centro, **Estudio** añade tres piezas y **Todo** las pone todas. Puedes arrastrar los bordes. Tu disposición se recuerda.
+You are not always interested in the same thing. With a recursion you want to see the calls, and with a sort, the list. Having everything in sight leaves each thing too small, so there is a single large area and you decide what goes in it: press the number of a piece, or its title, and it swaps places with the one that was there. The animation does not move from its step.
 
-Al pasar el ratón por una variable del código se ve su valor en ese paso. En Datos y en Llamadas, la rueda acerca o aleja, y arrastrando te desplazas. En el menú **⋯** puedes pedir que se vean también las piezas vacías, que no se atenúe lo que no cambia o que se oculte el código. La primera vez que abres el panel sale una guía de cinco pasos, y desde ese mismo menú se repite.
+`F` makes the piece under the mouse full screen and `Esc` puts it back in its place. **—** stores it in the bar at the bottom, where the ones that have nothing to show yet also wait; an orange dot tells you that one has changed, a click opens it and a double click takes it to the center. At the top right there are three views: **Focus** leaves the code and the center, **Study** adds three pieces and **All** shows every one. You can drag the borders. Your layout is remembered.
 
-**Inconvenientes.** En una pantalla pequeña va justo. Ayuda ocultar la barra lateral de VS Code con `Ctrl+B` o usar **⋯ → Maximizar en VS Code**.
+Hover over a variable in the code and you will see its value at that step. In Data and in Calls, the wheel zooms in and out, and dragging moves you around. In the **⋯** menu you can ask for empty pieces to be shown too, for what does not change not to be dimmed, or for the code to be hidden. The first time you open the panel a five-step guide appears, and you can repeat it from that same menu.
 
-## Moverse por los pasos
+**Drawbacks.** On a small screen it is a tight fit. It helps to hide the VS Code side bar with `Ctrl+B` or to use **⋯ → Maximize in VS Code**.
 
-Un paso es una línea ejecutada, el comienzo de una llamada o su final. Puedes reproducirlos seguidos o ir uno a uno en los dos sentidos.
+## Moving through the steps
 
-En el vídeo recorro una ordenación por mezcla, que se llama a sí misma y es fácil perderse en ella:
+A step is one line that ran, the beginning of a call or its end. You can play them in a row or go one by one, in both directions.
 
-[![Reproducir, retroceder, arrastrar la línea de tiempo, saltar a una llamada, pasar por encima de otra y cambiar la velocidad](media/0.4.1/moverse.jpg)](media/0.4.1/moverse.mp4)
+In the video I go through a merge sort, which calls itself and is easy to get lost in:
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![Playing, going back, dragging the timeline, jumping to a call, stepping over another one and changing the speed](media/0.5.0/en/moverse.jpg)](media/0.5.0/en/moverse.mp4)
 
-Con un depurador, si te pasas de largo hay que empezar otra vez. Aquí cada paso queda grabado, así que volver atrás cuesta lo mismo que avanzar, y por eso puedes arrastrar la línea de tiempo o pulsar cualquier llamada del árbol para ir al momento en que empezó.
+<sub>Click the image to watch the video.</sub>
 
-Las teclas son las que uno probaría primero: `Espacio` para seguir o parar, `←` y `→` para ir paso a paso, `↑` y `↓` para la velocidad, que va de ×0.25 a ×64. Con `Shift+→` pasas por encima de una llamada sin entrar en ella, y con `Shift+↑` sales de la actual. La lista completa está en [Teclas](#teclas).
+With a debugger, if you go too far you have to start again. Here every step is recorded, so going back costs the same as going forward, and that is why you can drag the timeline or press any call in the tree to go to the moment it began.
 
-**Inconvenientes.** Los pasos ocupan memoria. En vivo se guardan 50 000 como máximo (se cambia en los ajustes), y con tantos el panel ronda los 700 MB. Antes de llegar ahí conviene probar el modo simplificado.
+The keys are the ones you would try first: `Space` to play or pause, `←` and `→` to go step by step, `↑` and `↓` for the speed, which goes from ×0.25 to ×64. With `Shift+→` you step over a call without going into it, and with `Shift+↑` you leave the current one. The complete list is in [Keys](#keys).
 
-## Modo simplificado
+**Drawbacks.** Steps take up memory. Live, 50,000 are kept at most (you can change it in the settings), and with that many the panel takes around 700 MB. Before you get there it is worth trying the simplified mode.
 
-En este modo la animación no se detiene en cada línea, solo donde cambia algo que merece la pena ver. Se activa encima del código o con la tecla `M`.
+## Simplified mode
 
-Este programa busca la salida de un laberinto. Tiene cinco filas y cinco columnas, y ya pasa de 350 pasos:
+In this mode the animation does not stop at every line, only where something worth seeing changes. Turn it on above the code or with the `M` key.
 
-[![Un laberinto recorrido primero línea a línea, después en modo simplificado y al final deteniéndose solo en una línea elegida](media/0.4.1/simplificado.jpg)](media/0.4.1/simplificado.mp4)
+This program looks for the way out of a maze. It has five rows and five columns, and it is already over 350 steps:
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+[![A maze explored first line by line, then in simplified mode, and finally stopping only at a chosen line](media/0.5.0/en/simplificado.jpg)](media/0.5.0/en/simplificado.mp4)
 
-Cuando ya sabes lo que hace un `for`, verlo dar vueltas aburre y tapa lo importante. Hay tres niveles para elegir en qué se detiene: los cambios en los datos, los cambios en lo que dibujan tus clases con `__viz__`, o solo los puntos de interés. Un punto de interés es una línea que marcas tú, pulsando su número en el panel o escribiendo `# @parada` en el código.
+<sub>Click the image to watch the video.</sub>
 
-El interruptor **⚡ solo paradas** va más lejos y ni siquiera graba el resto. Es lo que hay que usar con programas largos: gasta mucha menos memoria y permite llegar bastante más lejos antes del límite.
+Once you know what a `for` does, watching it go round is boring and hides what matters. There are three levels to choose what it stops at: the changes in the data, the changes in what your classes draw with `__viz__`, or only the points of interest. A point of interest is a line you mark yourself, by pressing its number in the panel or by writing `# @stop` in the code.
 
-**Inconvenientes.** Con **⚡** activado, lo que no se grabó no se puede ver después. Si vuelves a línea a línea, el programa se ejecuta otra vez.
+The **⚡ stops only** switch goes further and does not even record the rest. It is the one to use with long programs: it takes much less memory and gets quite a bit further before reaching the limit.
 
-## Grafos, colas y otras estructuras
+**Drawbacks.** With **⚡** on, what was not recorded cannot be seen afterwards. If you go back to line by line, the program runs again.
 
-En Python un grafo suele ser un diccionario, y un montículo, una lista. CodeAnimator los dibuja como diccionario y como lista hasta que le digas lo que son, con un comentario encima de la variable:
+## Graphs, queues and other structures
+
+In Python a graph is usually a dictionary, and a heap, a list. CodeAnimator draws them as a dictionary and as a list until you tell it what they are, with a comment above the variable:
 
 ```python
-# @grafo superponer: dist
-amigos = {"Ana": ["Luis", "Eva"], "Luis": ["Ana"], "Eva": ["Ana"]}
+# @graph overlay: dist
+friends = {"Ana": ["Luis", "Eva"], "Luis": ["Ana"], "Eva": ["Ana"]}
 ```
 
-Este programa calcula a cuántas personas está Ana de cada una de las demás. Primero lo animo tal cual y después con el comentario:
+This program works out how many people away Ana is from each of the others. First I animate it as it is, and then with the comment:
 
-[![El mismo recorrido visto como diccionario y, tras escribir un comentario, como un grafo con la distancia sobre cada persona](media/0.4.1/estructuras.jpg)](media/0.4.1/estructuras.mp4)
+[![The same search seen as a dictionary and, after writing a comment, as a graph with the distance over each person](media/0.5.0/en/estructuras.jpg)](media/0.5.0/en/estructuras.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-El programa no cambia, porque para Python es un comentario más. `superponer` pinta sobre los nodos lo que guardan otras variables, que en un recorrido suele ser justo lo que quieres seguir (distancias, visitados).
+The program does not change, because for Python it is one more comment. `overlay` paints over the nodes what other variables hold, which in a search is usually just what you want to follow (distances, visited nodes).
 
-**Cómo se escribe.** No hay que aprenderse nada:
+**How to write it.** There is nothing to memorize:
 
-1. Escribe `# @` encima de la variable. Sale la lista de estructuras, cada una con el tipo de dato que espera (`@matriz list[list] | list[str]`). Las que encajan con tu código van delante.
-2. Al recorrer la lista, al lado se ve qué dibuja la fila elegida y por qué encaja: con tus datos si ya has animado esa función, o con un ejemplo si todavía no.
-3. Al elegir una, la lista sigue con sus opciones y el dibujo cambia con cada una. **✓ Listo** termina.
+1. Type `# @` above the variable. The list of structures appears, each with the type of data it expects (`@matrix list[list] | list[str]`). The ones that fit your code come first.
+2. As you go through the list, next to it you see what the selected row draws and why it fits: with your data if you have already animated that function, or with an example if not.
+3. When you choose one, the list goes on with its options, and the drawing changes with each of them. **✓ Done** finishes.
 
-Aquí busco los caminos más cortos entre varios sitios. Las calles son un diccionario y los pendientes, un montículo:
+Here I look for the shortest paths between several places. The streets are a dictionary and the pending ones, a heap:
 
-[![Escribir un comentario con ayuda de la lista, ver al lado el grafo con las calles del programa, corregir una opción mal escrita y abrir el catálogo de estructuras](media/0.4.1/comentarios.jpg)](media/0.4.1/comentarios.mp4)
+[![Writing a comment with the help of the list, seeing the graph with the streets of the program next to it, fixing a misspelled option and opening the catalog of structures](media/0.5.0/en/comentarios.jpg)](media/0.5.0/en/comentarios.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Si escribes mal una opción, se subraya y la bombilla la corrige: `dirijido` pasa a `dirigido`. Para volver a ver el dibujo de un comentario ya escrito, pasa el ratón por encima.
+If you misspell an option, it is underlined and the light bulb fixes it: `direted` becomes `directed`. To see the drawing of a comment you have already written, hover over it.
 
-**El catálogo.** El comando **Code Animator: Ver todo lo que se puede dibujar** (también en el menú **⋯**) abre una página con todas las estructuras en movimiento. Ahí puedes probar sus opciones y escribir el comentario en tu archivo con un botón.
+**The catalog.** The command **Code Animator: See everything that can be drawn** (also in the **⋯** menu) opens a page with every structure in motion. There you can try their options and write the comment in your file with a button.
 
-| Comentario | Dibuja | Opciones |
+| Comment | It draws | Options |
 |---|---|---|
-| `# @grafo` | Nodos y aristas | `dirigido` `no_dirigido` · `ponderado` `sin_pesos` · `lista_adyacencia` `matriz_adyacencia` `lista_aristas` `dict_adyacencia` `objetos` · `desde_1` · `atributo=…` |
-| `# @arbol` | Un árbol | `bst` · `array_padres` `anidado` `dict_hijos` `objetos` · `hijos=…` `valor=…` |
-| `# @monticulo` | Un montículo, como árbol y como lista | `minimo` `maximo` · `desde_1` |
-| `# @pila` | Una pila | `tope_al_inicio` |
-| `# @cola` | Una cola | `frente_al_final` |
-| `# @matriz` | Una rejilla | |
-| `# @conjuntos_disjuntos` | Los grupos de un *union-find* | `atributo=…` |
-| `# @nodo_actual` | Señala el nodo que se está visitando | |
+| `# @graph` | Nodes and edges | `directed` `undirected` · `weighted` `unweighted` · `adjacency_list` `adjacency_matrix` `edge_list` `adjacency_dict` `objects` · `from_1` · `attribute=…` |
+| `# @tree` | A tree | `bst` · `parent_array` `nested` `children_dict` `objects` · `children=…` `value=…` |
+| `# @heap` | A heap, as a tree and as a list | `min` `max` · `from_1` |
+| `# @stack` | A stack | `top_first` |
+| `# @queue` | A queue | `front_last` |
+| `# @matrix` | A grid | |
+| `# @disjoint_sets` | The groups of a *union-find* | `attribute=…` |
+| `# @current_node` | Points at the node being visited | |
 
-`superponer:` funciona en grafos, árboles, matrices y conjuntos disjuntos, con una variable o con varias (`superponer: dist visitado`). Para un parámetro, el comentario va encima del `def` con su nombre: `# @grafo adj`. También entiende los nombres en inglés: `@graph`, `@tree`, `@heap`, `@stack`, `@queue`, `@grid` y `@dsu`.
+`overlay:` works on graphs, trees, matrices and disjoint sets, with one variable or with several (`overlay: dist visited`). For a parameter, the comment goes above the `def` with its name: `# @graph adj`. Every name also exists in Spanish (`@grafo`, `@arbol`…), and both work in any file.
 
-Los árboles hechos con objetos se reconocen sin comentario si los hijos se llaman `izq` y `der`, `left` y `right`, `hijos` u otros nombres habituales.
+Trees made of objects are recognized without a comment if the children are called `left` and `right`, `children` or another of the usual names.
 
-Si el dato no encaja con lo que dice el comentario, sale un aviso y se dibuja de la forma normal. Y si se rompe una regla, como un árbol de búsqueda que se desordena, la señala en rojo.
+If the data does not fit what the comment says, you get a warning and it is drawn the normal way. And if a rule is broken, such as a search tree that gets out of order, it is marked in red.
 
-## Dibujar tus propias clases
+## Drawing your own classes
 
-Un objeto tuyo se ve como una ficha con sus atributos. Si le añades un método `__viz__`, se ve como tú quieras: una barra de vida, un tablero, un mapa.
+One of your objects looks like a card with its attributes. If you add a `__viz__` method to it, it looks the way you want: a health bar, a board, a map.
 
-En el vídeo parto de un personaje de juego y dejo que la extensión escriba el primer `__viz__`:
+In the video I start from a game character and let the extension write the first `__viz__`:
 
-[![Un personaje dibujado como una tabla de atributos que, tras insertar un método, pasa a verse como una ficha con barra de vida](media/0.4.1/tus-clases.jpg)](media/0.4.1/tus-clases.mp4)
+[![A character drawn as a table of attributes that, after inserting a method, becomes a card with a health bar](media/0.5.0/en/tus-clases.jpg)](media/0.5.0/en/tus-clases.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Al entender un programa ayuda verlo como te lo imaginas, y eso solo lo sabe quien lo ha escrito. `__viz__` es un método corriente que devuelve un dibujo. No importas nada, y si ejecutas el programa fuera de CodeAnimator nadie lo llama, así que puedes dejarlo puesto.
+To understand a program it helps to see it the way you imagine it, and only the person who wrote it knows that. `__viz__` is an ordinary method that returns a drawing. You import nothing, and if you run the program outside CodeAnimator nobody calls it, so you can leave it there.
 
 ```python
-class Personaje:
+class Character:
     def __viz__(self, v):
-        return v.tarjeta(
-            v.texto(self.nombre, grande=True),
-            v.campo("vida", v.barra(self.vida, max=100, color="vida")),
+        return v.card(
+            v.text(self.name, big=True),
+            v.field("life", v.bar(self.life, max=100, color="life")),
         )
 ```
 
-En `v` hay tarjetas, filas, barras, medidores e iconos; un lienzo donde colocar formas por coordenadas; y SVG, si hace falta. Lo que cambia de un paso al siguiente se mueve de forma suave. Para eso, cada cosa que se desplaza necesita una `clave` que la identifique: con `clave=f"disco{n}"`, el disco viaja de un sitio a otro en lugar de desaparecer y salir en el nuevo.
+In `v` there are cards, rows, bars, gauges and icons; a canvas to place shapes by their coordinates; and SVG, if you need it. Whatever changes from one step to the next moves smoothly. For that, each thing that moves needs a `key` that identifies it: with `key=f"disk{n}"`, the disk travels from one place to the other instead of disappearing and showing up in the new one.
 
-En simulaciones hay otra pieza útil, el comentario `# @un_paso` encima de una función. Hace que toda ella cuente como un solo paso, y así un día o un turno se mueve entero a la vez.
+In simulations there is another useful piece, the comment `# @one_step` above a function. It makes all of it count as a single step, so that a day or a turn moves all at once.
 
-En la paleta tienes cuatro órdenes para esto:
+In the command palette you have four commands for this:
 
-- **Code Animator: Insertar `__viz__` en esta clase** escribe un dibujo de partida que ya funciona.
-- **Code Animator: Abrir guía de `__viz__`** explica todas las piezas, los colores y los errores habituales, con nueve ejemplos.
-- **Code Animator: Añadir tipos de `__viz__` al proyecto** activa el autocompletado al escribir `v.`
-- **Code Animator: Copiar guía de `__viz__` para IA** copia la guía y tu clase, por si prefieres pedirle el dibujo a un asistente.
+- **Code Animator: Insert `__viz__` in this class** writes a starting drawing that already works.
+- **Code Animator: Open the `__viz__` guide** explains every piece, the colors and the usual errors, with nine examples.
+- **Code Animator: Add the `__viz__` types to the project** turns on autocompletion when you type `v.`
+- **Code Animator: Copy the `__viz__` guide for AI** copies the guide and your class, in case you would rather ask an assistant for the drawing.
 
-**Inconvenientes.** Un dibujo elaborado hay que trabajarlo, como cualquier otro código. Y `__viz__` se ejecuta en todos los pasos: si hace cálculos pesados, la animación tardará en prepararse.
+**Drawbacks.** An elaborate drawing takes work, like any other code. And `__viz__` runs at every step: if it does heavy calculations, the animation will take a while to get ready.
 
-### Ejemplos hechos con `__viz__`
+### Examples made with `__viz__`
 
-Son programas normales, cada uno en un archivo y sin bibliotecas. Puedes descargarlos, abrirlos y animarlos.
+They are ordinary programs, each in one file and without libraries. You can download them, open them and animate them.
 
-**Torres de Hanói** ([hanoi.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/hanoi.py)). Cada disco tiene su `clave`, por eso se le ve ir de una torre a otra.
+**Towers of Hanoi** ([hanoi.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/hanoi.py)). Each disk has its `key`, which is why you see it go from one tower to another.
 
-[![Las torres de Hanói resolviéndose con discos de colores](media/0.4.1/hanoi.webp)](media/0.4.1/hanoi.mp4)
+[![The towers of Hanoi being solved with colored disks](media/0.5.0/en/hanoi.webp)](media/0.5.0/en/hanoi.mp4)
 
-**Quicksort** ([barras.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/barras.py)). El pivote va en rosa, lo que se compara en ámbar y lo ya colocado en verde. Lo que queda fuera del tramo actual se apaga.
+**Quicksort** ([bars.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/bars.py)). The pivot is pink, what is being compared is amber and what is already in place is green. Whatever is outside the current range fades.
 
-[![Quicksort con barras de colores](media/0.4.1/barras.webp)](media/0.4.1/barras.mp4)
+[![Quicksort with colored bars](media/0.5.0/en/barras.webp)](media/0.5.0/en/barras.mp4)
 
-**Sistema solar** ([solar.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/solar.py)). Las órbitas se calculan con la ley de la gravedad. El cometa acelera al pasar cerca del Sol.
+**Solar system** ([solar.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/solar.py)). The orbits are calculated with the law of gravity. The comet speeds up as it passes near the Sun.
 
-[![El Sol, cuatro planetas y un cometa con sus estelas](media/0.4.1/solar.webp)](media/0.4.1/solar.mp4)
+[![The Sun, four planets and a comet with their trails](media/0.5.0/en/solar.webp)](media/0.5.0/en/solar.mp4)
 
-**Rotonda** ([trafico.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/trafico.py)). Cada coche mira al de delante y al semáforo. El atasco que se forma se mueve al revés que los coches.
+**Roundabout** ([traffic.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/traffic.py)). Each car looks at the one in front and at the traffic light. The jam that forms moves the opposite way to the cars.
 
-[![Coches en una rotonda donde se forma un atasco](media/0.4.1/trafico.webp)](media/0.4.1/trafico.mp4)
+[![Cars on a roundabout where a traffic jam forms](media/0.5.0/en/trafico.webp)](media/0.5.0/en/trafico.mp4)
 
-**Incendio** ([incendio.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/incendio.py)). Un bosque en una rejilla, con viento, lluvia y una gráfica de los árboles que quedan.
+**Wildfire** ([wildfire.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/wildfire.py)). A forest on a grid, with wind, rain and a chart of the trees that are left.
 
-[![Un bosque que se quema empujado por el viento](media/0.4.1/incendio.webp)](media/0.4.1/incendio.mp4)
+[![A forest burning, pushed by the wind](media/0.5.0/en/incendio.webp)](media/0.5.0/en/incendio.mp4)
 
-**Conejos y zorros** ([ecosistema.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/ecosistema.py)). Los conejos comen hierba, los zorros comen conejos y la hierba vuelve a crecer.
+**Rabbits and foxes** ([ecosystem.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/ecosystem.py)). The rabbits eat grass, the foxes eat rabbits and the grass grows back.
 
-[![Un ecosistema de conejos y zorros que cambia día a día](media/0.4.1/ecosistema.webp)](media/0.4.1/ecosistema.mp4)
+[![An ecosystem of rabbits and foxes that changes day by day](media/0.5.0/en/ecosistema.webp)](media/0.5.0/en/ecosistema.mp4)
 
-**Tres en raya** ([tres_en_raya.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/tres_en_raya.py)). Se juega pulsando el dibujo: `v.boton` convierte un clic en la respuesta al `input()` del programa.
+**Tic-tac-toe** ([tic_tac_toe.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/examples/tic_tac_toe.py)). You play by clicking on the drawing: `v.button` turns a click into the answer to the `input()` of the program.
 
-[![Una partida de tres en raya jugada con el ratón](media/0.4.1/jugar.webp)](media/0.4.1/jugar.mp4)
+[![A game of tic-tac-toe played with the mouse](media/0.5.0/en/jugar.webp)](media/0.5.0/en/jugar.mp4)
 
-## Cuando el programa falla
+## When the program fails
 
-Si tu función lanza una excepción, la animación llega hasta ese punto y se queda ahí, con la línea en rojo y todo lo anterior grabado.
+If your function raises an exception, the animation gets to that point and stays there, with the line in red and everything before it recorded.
 
-Aquí hay una función que junta dos listas ordenadas y termina en un `IndexError`. Busco la causa hacia atrás, la corrijo y vuelvo a mirar:
+Here is a function that joins two sorted lists and ends in an `IndexError`. I look for the cause backwards, fix it and look again:
 
-[![Llegar a un IndexError, retroceder para ver que el índice se había salido de la lista, corregir la condición y ver que ya termina](media/0.4.1/fallo.jpg)](media/0.4.1/fallo.mp4)
+[![Reaching an IndexError, going back to see that the index had gone past the end of the list, fixing the condition and seeing that it now finishes](media/0.5.0/en/fallo.jpg)](media/0.5.0/en/fallo.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-El mensaje de error dice dónde se rompió el programa, y la causa suele estar varias líneas antes. Lo habitual es añadir unos `print`, ejecutar otra vez y adivinar. Con la ejecución grabada, retrocedes desde el fallo hasta el paso en que una variable tomó un valor que no debía.
+The error message says where the program broke, and the cause is usually several lines earlier. The usual thing is to add a few `print`, run it again and guess. With the run recorded, you go back from the failure to the step where a variable took a value it should not have.
 
-Un error de sintaxis en una función no impide animar las demás; el lanzador dice en qué línea está. Si lo que falla es el código suelto del archivo, sale un aviso y se sigue con el resto.
+A syntax error in one function does not stop you from animating the others; the launcher says which line it is on. If what fails is the loose code of the file, you get a warning and the rest goes on.
 
-## Comparar dos entradas
+## Comparing two inputs
 
-A veces una función va bien con una entrada y mal con otra. Comparar ejecuta las dos y busca el primer paso en el que dejan de hacer lo mismo. Está en **⋯ → Comparar con otra entrada**.
+Sometimes a function works with one input and not with another. Comparing runs both and looks for the first step where they stop doing the same thing. It is in **⋯ → Compare with another input**.
 
-El ejemplo es el cambio con monedas, dando siempre la más grande que quepa. Para 8 funciona; para 6 da tres monedas cuando bastaban dos:
+The example is giving change with coins, always taking the largest one that fits. It works for 8; for 6 it gives three coins when two were enough:
 
-[![Comparar el cambio de 8 con el de 6 y saltar al paso en que las dos ejecuciones se separan](media/0.4.1/comparar.jpg)](media/0.4.1/comparar.mp4)
+[![Comparing the change for 8 with the change for 6 and jumping to the step where the two runs part ways](media/0.5.0/en/comparar.jpg)](media/0.5.0/en/comparar.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Mirar dos animaciones por separado y buscar la diferencia a ojo es pesado, sobre todo si empiezan igual. La franja de arriba lo dice en una frase y **Ir allí** te lleva a ese paso. Con `B` cambias de una ejecución a la otra en el momento equivalente, y la pieza **7, Comparación**, pone las variables de las dos lado a lado. **✕ salir** vuelve a la animación de antes.
+Watching two animations separately and looking for the difference by eye is tiring, especially if they start the same. The strip at the top says it in one sentence, and its button takes you to that step. With `B` you switch from one run to the other at the equivalent moment, and piece **7, Comparison**, puts the variables of both side by side. **✕ exit** goes back to the previous animation.
 
-Si la llamada lleva objetos, la segunda entrada se prepara en el lanzador, igual que la primera.
+If the call takes objects, the second input is prepared in the launcher, just like the first.
 
-**Inconvenientes.** Encuentra la primera diferencia, y no siempre es la causa. Si las entradas no se parecen en nada, se separarán enseguida. Funciona mejor cambiando una sola cosa.
+**Drawbacks.** It finds the first difference, which is not always the cause. If the inputs have nothing in common, they will part ways straight away. It works best when you change a single thing.
 
-## Medir la complejidad
+## Measuring complexity
 
-CodeAnimator puede ejecutar tu función con entradas cada vez mayores, contar las operaciones y decirte qué curva siguen: `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)` y otras.
+CodeAnimator can run your function with bigger and bigger inputs, count the operations and tell you which curve they follow: `O(log n)`, `O(n)`, `O(n log n)`, `O(n²)` and others.
 
-En el vídeo hay dos maneras de saber si una lista tiene repetidos. Con cinco números las dos van bien, así que las mido:
+In the video there are two ways of finding out whether a list has duplicates. With five numbers both do fine, so I measure them:
 
-[![Medir dos formas de buscar repetidos: la de dos bucles sale cuadrática y la del conjunto, lineal](media/0.4.1/complejidad.jpg)](media/0.4.1/complejidad.mp4)
+[![Measuring two ways of looking for duplicates: the one with two loops comes out quadratic and the one with a set, linear](media/0.5.0/en/complejidad.jpg)](media/0.5.0/en/complejidad.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Para hacerlo, pulsa **Cambiar** y después **Complejidad**, y escribe la entrada usando `n`. Para una lista basta un clic en **al azar**, **ordenados** o **al revés**, pero vale cualquier expresión: `[0] * n`, `"a" * n`, un árbol de `n` nodos. Luego pulsa **Medir**, y el botón se quedará con el resultado.
+To do it, press **Change** and then **Complexity**, and write the input using `n`. For a list, one click on **n random items**, **sorted** or **reversed** is enough, but any expression will do: `[0] * n`, `"a" * n`, a tree of `n` nodes. Then press **Measure**, and the button will keep the result.
 
-Medir segundos engaña, porque dependen de tu ordenador y de lo que esté haciendo en ese momento. Por eso se cuentan operaciones, también las que hacen por dentro `sorted`, `heapq` y compañía. La función se ejecuta con `n = 4, 8, 16…` hasta 1024, o hasta donde llegue en 45 segundos. La gráfica está a escala real y dibuja en gris las dos curvas vecinas, para que puedas juzgar tú si la suya es la que mejor encaja. Con entradas al azar, cada punto es la media de varias distintas.
+Measuring seconds is misleading, because they depend on your computer and on what it is doing at that moment. That is why operations are counted, including the ones that `sorted`, `heapq` and the like do inside. The function runs with `n = 4, 8, 16…` up to 1024, or as far as it gets in 45 seconds. The chart is to scale and draws the two neighboring curves in gray, so you can judge for yourself whether its own is the best fit. With random inputs, each point is the average of several different ones.
 
-El recuento de una sola ejecución está en la pieza **6, Operaciones**. Las cifras son exactas salvo las que llevan un aviso: **≈ referencia** cuando son aproximadas y **⚠ sin contar** cuando no hay forma de medirlas.
+The count of a single run is in piece **6, Operations**. The figures are exact except for the ones that carry a note: **≈ by reference** when they are approximate and **⚠ not counted** when there is no way to measure them.
 
-**Inconvenientes.** Es una estimación, no una demostración, y vale solo para la entrada que escribas. Insertar en un árbol de búsqueda da `O(log n)` con valores al azar y `O(n)` si llegan ordenados; para conocer el peor caso hay que dárselo. Cuando los datos no son claros pone «quizá» y cuánto se desvían. No mide funciones que escriben archivos o usan la red, porque tendría que ejecutarlas muchas veces.
+**Drawbacks.** It is an estimate, not a proof, and it only holds for the input you write. Inserting into a search tree gives `O(log n)` with random values and `O(n)` if they arrive sorted; to know the worst case you have to give it the worst case. When the data is not clear it says “perhaps” and how far off it is. It does not measure functions that write files or use the network, because it would have to run them many times.
 
-## Programas que usan input
+## Programs that use input
 
-La animación empieza mientras el programa está corriendo. Cuando llega a un `input()`, sale una caja con la pregunta, escribes y sigue.
+The animation starts while the program is running. When it reaches an `input()`, a box with the question appears, you type and it goes on.
 
-Este es un cajero con su menú. Ingreso dinero, intento sacar más de lo que hay y luego repito la prueba con las respuestas ya escritas:
+This is a cash machine with its menu. I deposit money, try to take out more than there is, and then repeat the test with the answers already written:
 
-[![Un cajero que pregunta qué hacer, rechaza una retirada demasiado grande y se repite después con las respuestas escritas de antemano](media/0.4.1/entrada.jpg)](media/0.4.1/entrada.mp4)
+[![A cash machine that asks what to do, rejects a withdrawal that is too large and is then repeated with the answers written beforehand](media/0.5.0/en/entrada.jpg)](media/0.5.0/en/entrada.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Si hubiera que esperar a que el programa terminara para verlo, uno que pregunta no se podría animar. Al ir en vivo, tampoco importa que tenga un bucle infinito: lo miras lo que quieras y pulsas **■ Detener**, y lo que has visto se queda grabado. **● EN VIVO** indica que estás viendo el presente; si retrocedes, un botón te devuelve a él.
+If you had to wait for the program to finish in order to watch it, one that asks questions could not be animated. Since it goes live, an infinite loop does not matter either: you watch it for as long as you like and press **■ Stop**, and what you have seen stays recorded. **● LIVE** means you are seeing the present; if you go back, a button returns you to it.
 
-Para no teclear lo mismo cada vez, escribe las respuestas en el lanzador, en **Respuestas para input()**, una por línea. Si se acaban, la animación pregunta. `Ctrl+D` en la caja equivale al fin de la entrada.
+So as not to type the same thing every time, write the answers in the launcher, under **Answers for input()**, one per line. If they run out, the animation asks. `Ctrl+D` in the box is the end of the input.
 
-## Generadores y async
+## Generators and async
 
-Un generador entrega un valor con `yield`, se queda en pausa y continúa donde estaba cuando le piden otro. En la animación se ve así, y también cómo se detienen y siguen las funciones `async`.
+A generator hands over a value with `yield`, pauses, and goes on where it was when it is asked for another. That is how you see it in the animation, along with how `async` functions stop and continue.
 
-Este ejemplo saca números primos de una lista que no termina nunca:
+This example takes prime numbers from a list that never ends:
 
-[![Tres funciones encadenadas: una pide primos, otra los busca y otra genera los números, pausándose y reanudándose](media/0.4.1/generadores.jpg)](media/0.4.1/generadores.mp4)
+[![Three functions in a chain: one asks for primes, another looks for them and another generates the numbers, pausing and resuming](media/0.5.0/en/generadores.jpg)](media/0.5.0/en/generadores.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Leyendo el código parece que cada función corre de principio a fin, y en realidad se van turnando. En el árbol de llamadas cada generador es un solo nodo, que se duerme y se despierta, y conserva sus variables entre una vez y otra. Con eso se entiende por qué un `while True` dentro de un generador no cuelga el programa.
+Reading the code, it seems that each function runs from beginning to end, and in fact they take turns. In the call tree each generator is a single node, which falls asleep and wakes up, and keeps its variables from one time to the next. That makes it clear why a `while True` inside a generator does not hang the program.
 
-## Exportar a HTML
+## Exporting to HTML
 
-**⋯ → Exportar la animación** la guarda en un solo archivo que se abre en cualquier navegador, sin VS Code, sin Python y sin conexión.
+**⋯ → Export the animation** saves it in a single file that opens in any browser, without VS Code, without Python and without a connection.
 
-[![Guardar la animación como una página web y abrirla en un navegador con los mismos controles](media/0.4.1/exportar.jpg)](media/0.4.1/exportar.mp4)
+[![Saving the animation as a web page and opening it in a browser with the same controls](media/0.5.0/en/exportar.jpg)](media/0.5.0/en/exportar.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Un vídeo se ve al ritmo de quien lo grabó. En la página exportada, quien la recibe puede parar, retroceder, ampliar una pieza y pasar el ratón por las variables, igual que tú en el panel. Sirve para apuntes, para una clase o para preguntarle a alguien por un fallo enseñándoselo.
+A video is watched at the pace of whoever recorded it. On the exported page, the person who receives it can pause, go back, enlarge a piece and hover over the variables, just like you in the panel. It is good for notes, for a class, or for asking someone about a bug by showing it to them.
 
-**Inconvenientes.** Lleva dentro tu código y todos los valores de la ejecución: míralo antes de mandarlo si hay algo privado. No se puede volver a ejecutar con otros valores desde la página.
+**Drawbacks.** Your code and every value of the run are inside: look through it before sending it if there is anything private. It cannot be run again with other values from the page.
 
-## Verificar lo que ves
+## Verifying what you see
 
-Una herramienta así solo vale si lo que enseña es lo que pasa. Por eso, después de cada animación, CodeAnimator ejecuta la función otra vez, ahora sin observarla, y comprueba que el resultado, la salida y las llamadas son los mismos. Si coinciden, en **⋯** pone **✓ verificado**.
+A tool like this is only worth something if what it shows is what happens. That is why, after each animation, CodeAnimator runs the function again, this time without observing it, and checks that the result, the output and the calls are the same. If they match, **⋯** shows **✓ verified**.
 
-[![El menú con la marca de verificado tras animar una ordenación y tras animar un sorteo que usa el azar](media/0.4.1/verificado.jpg)](media/0.4.1/verificado.mp4)
+[![The menu with the verified mark after animating a sort and after animating a raffle that uses random numbers](media/0.5.0/en/verificado.jpg)](media/0.5.0/en/verificado.mp4)
 
-<sub>Pulsa la imagen para ver el vídeo.</sub>
+<sub>Click the image to watch the video.</sub>
 
-Hace falta porque observar un programa puede cambiarlo, y porque hay programas que no hacen dos veces lo mismo. Con `random` no hay problema, ya que las dos ejecuciones reciben los mismos números. Si el resultado depende de la hora o de datos externos, lo dice con un aviso. Y si la función escribe archivos o usa la red, no la repite, para no hacerlo dos veces.
+It is needed because observing a program can change it, and because there are programs that do not do the same thing twice. `random` is not a problem, since both runs get the same numbers. If the result depends on the time or on outside data, a warning says so. And if the function writes files or uses the network, it is not repeated, so as not to do it twice.
 
-Todos los avisos posibles están en [Avisos](#avisos). Las animaciones verificadas se guardan, y la próxima vez que pidas la misma se abre al momento. **⋯ → volver a grabar** la ejecuta de nuevo.
+All the possible warnings are in [Warnings](#warnings). Verified animations are saved, and the next time you ask for the same one it opens instantly. **⋯ → record again** runs it once more.
 
-**Inconvenientes.** Tu función se ejecuta dos veces. La segunda no retrasa nada, porque la animación aparece en cuanto termina la primera, pero cuenta con ello si el cálculo es largo.
+**Drawbacks.** Your function runs twice. The second run delays nothing, because the animation appears as soon as the first one finishes, but bear it in mind if the calculation is long.
 
-## Teclas
+## Keys
 
-| Tecla | Qué hace |
+| Key | What it does |
 |---|---|
-| `Espacio` | Seguir o parar |
-| `→` `←` | Un paso adelante o atrás |
-| `↑` `↓` | Más rápido o más lento |
-| `Shift` + `→` | Pasar por encima de la llamada |
-| `Shift` + `↑` | Salir de la llamada actual |
-| `Inicio` `Fin` | Ir al principio o al final |
-| `1` a `7` | Llevar esa pieza al centro |
-| `F` · `Esc` | Pantalla completa · volver |
-| `E` `S` `T` | Vista Enfoque, Estudio o Todo |
-| `C` | Ocultar o mostrar el código |
-| `M` | Línea a línea o simplificado |
-| `N` | Animar otra cosa |
-| `B` | Al comparar, cambiar entre A y B |
+| `Space` | Play or pause |
+| `→` `←` | One step forward or back |
+| `↑` `↓` | Faster or slower |
+| `Shift` + `→` | Step over the call |
+| `Shift` + `↑` | Leave the current call |
+| `Home` `End` | Go to the beginning or to the end |
+| `1` to `7` | Take that piece to the center |
+| `F` · `Esc` | Full screen · back |
+| `E` `S` `T` | Focus, Study or All view |
+| `C` | Hide or show the code |
+| `M` | Line by line or simplified |
+| `N` | Animate something else |
+| `B` | When comparing, switch between A and B |
 
-## Comentarios
+## Comments
 
-Todos salen en la lista al escribir `# @`, cada uno con su dibujo.
+They all appear in the list when you type `# @`, each with its drawing.
 
-| Comentario | Dónde se pone | Qué hace |
+| Comment | Where it goes | What it does |
 |---|---|---|
-| `# Función: buscar     a = [1, 3]     x = 3` | En cualquier línea, dejando varios espacios entre argumentos | Los valores con los que empieza esa función. Solo admite datos (números, textos, listas…), no llamadas |
-| `# @grafo`, `# @arbol`… | Encima de la variable o del `def` | Dibuja el dato como [esa estructura](#grafos-colas-y-otras-estructuras) |
-| `# @parada` | En su propia línea (marca la siguiente) o al final de una línea | Punto de interés del [modo simplificado](#modo-simplificado) |
-| `# @un_paso` | Encima de un `def` | La función entera cuenta como un paso |
-| `# @viz label: {lo}–{hi}` | Encima de un `def` | Lo que se lee en cada llamada, con los valores de sus parámetros |
+| `# Function: search     a = [1, 3]     x = 3` | On any line, leaving several spaces between arguments | The values that function starts with. It only accepts data (numbers, strings, lists…), not calls |
+| `# @graph`, `# @tree`… | Above the variable or the `def` | Draws the data as [that structure](#graphs-queues-and-other-structures) |
+| `# @stop` | On its own line (it marks the next one) or at the end of a line | A point of interest of the [simplified mode](#simplified-mode) |
+| `# @one_step` | Above a `def` | The whole function counts as one step |
+| `# @viz label: {lo}–{hi}` | Above a `def` | What you read on each call, with the values of its parameters |
 
-## Avisos
+## Warnings
 
-Los problemas se ven arriba, en el panel. Lo que está bien se queda en el menú **⋯** para no estorbar.
+Problems are shown at the top of the panel. What is fine stays in the **⋯** menu, out of the way.
 
-| Aviso | Qué significa |
+| Warning | What it means |
 |---|---|
-| **✓ verificado** | La segunda ejecución dio el mismo resultado, la misma salida y las mismas llamadas. |
-| **⟲ desde caché** | Es una animación guardada de una vez anterior. |
-| **⚠ otro camino** | El resultado es el mismo, pero las llamadas fueron distintas. Estás viendo una de las ejecuciones posibles. |
-| **⚠ no determinista** | El resultado cambia de una ejecución a otra. |
-| **⚠ no verificable** | El código escribe archivos, usa la red o lanza programas, y no se repite. |
-| **⚠ sin verificar** | La segunda ejecución no terminó a tiempo. |
-| **✂ cortada** | Se llegó a un límite o la detuviste tú. |
-| **⚠ avisos** | Algo se omitió o no encajó. Pasa el ratón por encima para leerlo. |
-| **✖ Error** | Terminó con una excepción. |
+| **✓ verified** | The second run gave the same result, the same output and the same calls. |
+| **⟲ from cache** | It is an animation saved from an earlier time. |
+| **⚠ another path** | The result is the same, but the calls were different. You are seeing one of the possible runs. |
+| **⚠ not deterministic** | The result changes from one run to the next. |
+| **⚠ cannot be verified** | The code writes files, uses the network or launches programs, and it is not repeated. |
+| **⚠ not verified** | The second run did not finish in time. |
+| **✂ cut** | A limit was reached or you stopped it. |
+| **⚠ warnings** | Something was left out or did not fit. Hover over it to read it. |
+| **✖ Error** | It ended with an exception. |
 
-## Ajustes
+## Settings
 
-En *Archivo → Preferencias → Configuración*, busca **Code Animator**.
+In *File → Preferences → Settings*, search for **Code Animator**.
 
-| Ajuste | Por defecto | Para qué |
+| Setting | Default | What for |
 |---|---|---|
-| `codeAnimator.pythonPath` | vacío | Usar un Python concreto |
-| `codeAnimator.dibujoAlComentar` | `alLado` | Dónde sale el dibujo al escribir `# @`: `alLado` de la lista, `enLaAyuda` de cada sugerencia o `no` |
-| `codeAnimator.botonesEnElCodigo` | `todas` | Botones encima de `todas` las funciones, solo de la del `cursor` o `nunca` |
-| `codeAnimator.recargarAlGuardar` | `true` | Volver a animar al guardar, en el mismo paso |
-| `codeAnimator.enVivo` | `true` | Animar mientras el programa corre. Si lo desactivas, primero se graba entero |
-| `codeAnimator.maxPasosVivo` | `50000` | Pasos máximos en vivo |
-| `codeAnimator.anticipacion` | `20000` | Cuántos pasos puede adelantarse el programa a lo que ves |
-| `codeAnimator.maxPasos` | `20000` | Pasos máximos con el modo en vivo desactivado |
-| `codeAnimator.tiempoLimite` | `10` | Segundos máximos con el modo en vivo desactivado |
-| `codeAnimator.maxElementos` | `60` | Elementos que se dibujan de cada lista o diccionario |
-| `codeAnimator.plegarDesde` | `300` | Llamadas a partir de las que se pliegan las ramas terminadas |
+| `codeAnimator.pythonPath` | empty | Using a specific Python |
+| `codeAnimator.drawWhileTyping` | `beside` | Where the drawing appears when you type `# @`: `beside` the list, `inHelp` for each suggestion, or `off` |
+| `codeAnimator.codeButtons` | `all` | Buttons above `all` functions, only the one at the `cursor`, or `never` |
+| `codeAnimator.reloadOnSave` | `true` | Animate again when you save, at the same step |
+| `codeAnimator.live` | `true` | Animate while the program runs. If you turn it off, all of it is recorded first |
+| `codeAnimator.maxLiveSteps` | `50000` | Maximum steps when live |
+| `codeAnimator.lookahead` | `20000` | How many steps the program can be ahead of what you see |
+| `codeAnimator.maxSteps` | `20000` | Maximum steps with live mode turned off |
+| `codeAnimator.timeLimit` | `10` | Maximum seconds with live mode turned off |
+| `codeAnimator.maxItems` | `60` | Items drawn from each list or dictionary |
+| `codeAnimator.collapseFrom` | `300` | Number of calls from which finished branches collapse |
 
-## Problemas frecuentes
+## Common problems
 
-| Qué pasa | Qué hacer |
+| What happens | What to do |
 |---|---|
-| No salen los botones ni el **▶** | Comprueba que el archivo termina en `.py` y que abajo a la derecha pone *Python*. |
-| «CodeAnimator necesita Python 3.12 o superior» | Pulsa **Elegir intérprete** o escribe la ruta en `codeAnimator.pythonPath`. |
-| `ModuleNotFoundError` con una biblioteca que tienes | Se está usando otro Python. Elige el entorno donde la instalaste. |
-| Un archivo no sale en el lanzador | Abre la carpeta que lo contiene. Los entornos virtuales y `node_modules` se omiten. |
-| Un valor sale en rojo | Escríbelo como en Python, con los textos entre comillas y las listas entre corchetes. Debajo pone qué falló. |
-| **✂ cortada: tope de pasos** | Usa una entrada más pequeña, activa **⚡ solo paradas** o sube `codeAnimator.maxPasosVivo`. |
-| Va lento o gasta mucha memoria | Usa el modo simplificado con **⚡ solo paradas**. |
+| Neither the buttons nor the **▶** appear | Check that the file ends in `.py` and that it says *Python* at the bottom right. |
+| “CodeAnimator needs Python 3.12 or later” | Press **Choose interpreter** or write the path in `codeAnimator.pythonPath`. |
+| `ModuleNotFoundError` with a library you do have | Another Python is being used. Choose the environment where you installed it. |
+| A file does not appear in the launcher | Open the folder that contains it. Virtual environments and `node_modules` are skipped. |
+| A value turns red | Write it as in Python, with strings in quotes and lists in brackets. Below it says what went wrong. |
+| **✂ cut: live step limit** | Use a smaller input, turn on **⚡ stops only** or raise `codeAnimator.maxLiveSteps`. |
+| It is slow or takes a lot of memory | Use the simplified mode with **⚡ stops only**. |
 
-## Lo que no hace
+## What it does not do
 
-No sirve para animar aplicaciones enteras. Está pensada para funciones, métodos y programas pequeños.
+It is no good for animating whole applications. It is meant for functions, methods and small programs.
 
-La interfaz está solo en español por ahora.
+I develop and test it on Linux. It should work on Windows and macOS, but I have not been able to try it on a real computer; if you use it there, it helps me a lot to know how it goes.
 
-La desarrollo y la pruebo en Linux. En Windows y macOS debería funcionar, pero no la he podido probar en un equipo real; si la usas ahí, me ayuda mucho saber cómo te va.
+To tell me about a bug or ask for something, write [here](https://github.com/archleonardoalbert-oss/codeanimator-releases/issues), if possible with the function and the values you used.
 
-Para contarme un fallo o pedirme algo, escribe [aquí](https://github.com/archleonardoalbert-oss/codeanimator-releases/issues), a ser posible con la función y los valores que usaste.
-
-Licencia MIT.
+MIT License.

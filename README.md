@@ -4,7 +4,7 @@
 
 CodeAnimator ejecuta una función de Python y te deja verla por dentro: por qué línea va, cuánto vale cada variable, qué llamadas siguen abiertas y cómo están tus datos. Se maneja como un vídeo. Puedes pararlo, volver atrás y quedarte en el momento que te interese.
 
-[![Un árbol binario que se va construyendo: a la izquierda el código, en el centro el árbol y a la derecha las variables, la pila y las llamadas](media/0.4.0/portada.webp)](media/0.4.0/portada.mp4)
+[![Un árbol binario que se va construyendo: a la izquierda el código, en el centro el árbol y a la derecha las variables, la pila y las llamadas](media/0.4.1/portada.webp)](media/0.4.1/portada.mp4)
 
 La hice para estudiar algoritmos y para encontrar errores sin llenar el código de `print`. Se parece a un depurador, pero aquí se puede ir hacia atrás y los datos se dibujan: un árbol se ve como un árbol, y no como una lista de atributos que hay que ir abriendo uno a uno.
 
@@ -52,7 +52,7 @@ Encima de cada función y de cada método hay un botón con la llamada que va a 
 
 En el vídeo hay una búsqueda binaria recién escrita. La pruebo con un número que está en la lista y después con uno que no está.
 
-[![Una búsqueda binaria animada desde el botón del editor, primero con un número que está en la lista y después con otro que no](media/0.4.0/desde-el-editor.jpg)](media/0.4.0/desde-el-editor.mp4)
+[![Una búsqueda binaria animada desde el botón del editor, primero con un número que está en la lista y después con otro que no](media/0.4.1/desde-el-editor.jpg)](media/0.4.1/desde-el-editor.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -68,7 +68,7 @@ El lanzador es la ventana donde decides qué se ejecuta y con qué. Se abre con 
 
 Con números y listas no tiene mucho misterio. Donde más se agradece es con los objetos. Aquí quiero probar `insertar` sobre un árbol que ya tenga cinco nodos, sin escribir un programa aparte para montarlo:
 
-[![Preparar un árbol con cinco valores desde el lanzador, guardar esos valores con un nombre y animar la inserción de uno más](media/0.4.0/valores.jpg)](media/0.4.0/valores.mp4)
+[![Preparar un árbol con cinco valores desde el lanzador, guardar esos valores con un nombre y animar la inserción de uno más](media/0.4.1/valores.jpg)](media/0.4.1/valores.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -88,7 +88,7 @@ También puedes animar un archivo completo, de arriba abajo, como si lo lanzaras
 
 Este programa lee unas notas de la línea de órdenes, les pone una letra y calcula la media:
 
-[![Animar un programa entero con cuatro notas como argumentos y ver su salida y sus llamadas](media/0.4.0/programa.jpg)](media/0.4.0/programa.mp4)
+[![Animar un programa entero con cuatro notas como argumentos y ver su salida y sus llamadas](media/0.4.1/programa.jpg)](media/0.4.1/programa.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -111,7 +111,7 @@ La animación tiene el código a la izquierda, una pieza en grande en el centro 
 
 En el vídeo paro una inserción a medias y la miro desde varias:
 
-[![Llevar la pila, las variables y las llamadas al centro, ampliar una pieza, minimizar otra y cambiar de vista](media/0.4.0/panel.jpg)](media/0.4.0/panel.mp4)
+[![Llevar la pila, las variables y las llamadas al centro, ampliar una pieza, minimizar otra y cambiar de vista](media/0.4.1/panel.jpg)](media/0.4.1/panel.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -129,7 +129,7 @@ Un paso es una línea ejecutada, el comienzo de una llamada o su final. Puedes r
 
 En el vídeo recorro una ordenación por mezcla, que se llama a sí misma y es fácil perderse en ella:
 
-[![Reproducir, retroceder, arrastrar la línea de tiempo, saltar a una llamada, pasar por encima de otra y cambiar la velocidad](media/0.4.0/moverse.jpg)](media/0.4.0/moverse.mp4)
+[![Reproducir, retroceder, arrastrar la línea de tiempo, saltar a una llamada, pasar por encima de otra y cambiar la velocidad](media/0.4.1/moverse.jpg)](media/0.4.1/moverse.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -145,7 +145,7 @@ En este modo la animación no se detiene en cada línea, solo donde cambia algo 
 
 Este programa busca la salida de un laberinto. Tiene cinco filas y cinco columnas, y ya pasa de 350 pasos:
 
-[![Un laberinto recorrido primero línea a línea, después en modo simplificado y al final deteniéndose solo en una línea elegida](media/0.4.0/simplificado.jpg)](media/0.4.0/simplificado.mp4)
+[![Un laberinto recorrido primero línea a línea, después en modo simplificado y al final deteniéndose solo en una línea elegida](media/0.4.1/simplificado.jpg)](media/0.4.1/simplificado.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -166,7 +166,7 @@ amigos = {"Ana": ["Luis", "Eva"], "Luis": ["Ana"], "Eva": ["Ana"]}
 
 Este programa calcula a cuántas personas está Ana de cada una de las demás. Primero lo animo tal cual y después con el comentario:
 
-[![El mismo recorrido visto como diccionario y, tras escribir un comentario, como un grafo con la distancia sobre cada persona](media/0.4.0/estructuras.jpg)](media/0.4.0/estructuras.mp4)
+[![El mismo recorrido visto como diccionario y, tras escribir un comentario, como un grafo con la distancia sobre cada persona](media/0.4.1/estructuras.jpg)](media/0.4.1/estructuras.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -180,7 +180,7 @@ El programa no cambia, porque para Python es un comentario más. `superponer` pi
 
 Aquí busco los caminos más cortos entre varios sitios. Las calles son un diccionario y los pendientes, un montículo:
 
-[![Escribir un comentario con ayuda de la lista, ver al lado el grafo con las calles del programa, corregir una opción mal escrita y abrir el catálogo de estructuras](media/0.4.0/comentarios.jpg)](media/0.4.0/comentarios.mp4)
+[![Escribir un comentario con ayuda de la lista, ver al lado el grafo con las calles del programa, corregir una opción mal escrita y abrir el catálogo de estructuras](media/0.4.1/comentarios.jpg)](media/0.4.1/comentarios.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -211,7 +211,7 @@ Un objeto tuyo se ve como una ficha con sus atributos. Si le añades un método 
 
 En el vídeo parto de un personaje de juego y dejo que la extensión escriba el primer `__viz__`:
 
-[![Un personaje dibujado como una tabla de atributos que, tras insertar un método, pasa a verse como una ficha con barra de vida](media/0.4.0/tus-clases.jpg)](media/0.4.0/tus-clases.mp4)
+[![Un personaje dibujado como una tabla de atributos que, tras insertar un método, pasa a verse como una ficha con barra de vida](media/0.4.1/tus-clases.jpg)](media/0.4.1/tus-clases.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -245,31 +245,31 @@ Son programas normales, cada uno en un archivo y sin bibliotecas. Puedes descarg
 
 **Torres de Hanói** ([hanoi.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/hanoi.py)). Cada disco tiene su `clave`, por eso se le ve ir de una torre a otra.
 
-[![Las torres de Hanói resolviéndose con discos de colores](media/0.4.0/hanoi.webp)](media/0.4.0/hanoi.mp4)
+[![Las torres de Hanói resolviéndose con discos de colores](media/0.4.1/hanoi.webp)](media/0.4.1/hanoi.mp4)
 
 **Quicksort** ([barras.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/barras.py)). El pivote va en rosa, lo que se compara en ámbar y lo ya colocado en verde. Lo que queda fuera del tramo actual se apaga.
 
-[![Quicksort con barras de colores](media/0.4.0/barras.webp)](media/0.4.0/barras.mp4)
+[![Quicksort con barras de colores](media/0.4.1/barras.webp)](media/0.4.1/barras.mp4)
 
 **Sistema solar** ([solar.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/solar.py)). Las órbitas se calculan con la ley de la gravedad. El cometa acelera al pasar cerca del Sol.
 
-[![El Sol, cuatro planetas y un cometa con sus estelas](media/0.4.0/solar.webp)](media/0.4.0/solar.mp4)
+[![El Sol, cuatro planetas y un cometa con sus estelas](media/0.4.1/solar.webp)](media/0.4.1/solar.mp4)
 
 **Rotonda** ([trafico.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/trafico.py)). Cada coche mira al de delante y al semáforo. El atasco que se forma se mueve al revés que los coches.
 
-[![Coches en una rotonda donde se forma un atasco](media/0.4.0/trafico.webp)](media/0.4.0/trafico.mp4)
+[![Coches en una rotonda donde se forma un atasco](media/0.4.1/trafico.webp)](media/0.4.1/trafico.mp4)
 
 **Incendio** ([incendio.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/incendio.py)). Un bosque en una rejilla, con viento, lluvia y una gráfica de los árboles que quedan.
 
-[![Un bosque que se quema empujado por el viento](media/0.4.0/incendio.webp)](media/0.4.0/incendio.mp4)
+[![Un bosque que se quema empujado por el viento](media/0.4.1/incendio.webp)](media/0.4.1/incendio.mp4)
 
 **Conejos y zorros** ([ecosistema.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/ecosistema.py)). Los conejos comen hierba, los zorros comen conejos y la hierba vuelve a crecer.
 
-[![Un ecosistema de conejos y zorros que cambia día a día](media/0.4.0/ecosistema.webp)](media/0.4.0/ecosistema.mp4)
+[![Un ecosistema de conejos y zorros que cambia día a día](media/0.4.1/ecosistema.webp)](media/0.4.1/ecosistema.mp4)
 
 **Tres en raya** ([tres_en_raya.py](https://github.com/archleonardoalbert-oss/codeanimator-releases/blob/main/ejemplos/tres_en_raya.py)). Se juega pulsando el dibujo: `v.boton` convierte un clic en la respuesta al `input()` del programa.
 
-[![Una partida de tres en raya jugada con el ratón](media/0.4.0/jugar.webp)](media/0.4.0/jugar.mp4)
+[![Una partida de tres en raya jugada con el ratón](media/0.4.1/jugar.webp)](media/0.4.1/jugar.mp4)
 
 ## Cuando el programa falla
 
@@ -277,7 +277,7 @@ Si tu función lanza una excepción, la animación llega hasta ese punto y se qu
 
 Aquí hay una función que junta dos listas ordenadas y termina en un `IndexError`. Busco la causa hacia atrás, la corrijo y vuelvo a mirar:
 
-[![Llegar a un IndexError, retroceder para ver que el índice se había salido de la lista, corregir la condición y ver que ya termina](media/0.4.0/fallo.jpg)](media/0.4.0/fallo.mp4)
+[![Llegar a un IndexError, retroceder para ver que el índice se había salido de la lista, corregir la condición y ver que ya termina](media/0.4.1/fallo.jpg)](media/0.4.1/fallo.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -291,7 +291,7 @@ A veces una función va bien con una entrada y mal con otra. Comparar ejecuta la
 
 El ejemplo es el cambio con monedas, dando siempre la más grande que quepa. Para 8 funciona; para 6 da tres monedas cuando bastaban dos:
 
-[![Comparar el cambio de 8 con el de 6 y saltar al paso en que las dos ejecuciones se separan](media/0.4.0/comparar.jpg)](media/0.4.0/comparar.mp4)
+[![Comparar el cambio de 8 con el de 6 y saltar al paso en que las dos ejecuciones se separan](media/0.4.1/comparar.jpg)](media/0.4.1/comparar.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -307,7 +307,7 @@ CodeAnimator puede ejecutar tu función con entradas cada vez mayores, contar la
 
 En el vídeo hay dos maneras de saber si una lista tiene repetidos. Con cinco números las dos van bien, así que las mido:
 
-[![Medir dos formas de buscar repetidos: la de dos bucles sale cuadrática y la del conjunto, lineal](media/0.4.0/complejidad.jpg)](media/0.4.0/complejidad.mp4)
+[![Medir dos formas de buscar repetidos: la de dos bucles sale cuadrática y la del conjunto, lineal](media/0.4.1/complejidad.jpg)](media/0.4.1/complejidad.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -325,7 +325,7 @@ La animación empieza mientras el programa está corriendo. Cuando llega a un `i
 
 Este es un cajero con su menú. Ingreso dinero, intento sacar más de lo que hay y luego repito la prueba con las respuestas ya escritas:
 
-[![Un cajero que pregunta qué hacer, rechaza una retirada demasiado grande y se repite después con las respuestas escritas de antemano](media/0.4.0/entrada.jpg)](media/0.4.0/entrada.mp4)
+[![Un cajero que pregunta qué hacer, rechaza una retirada demasiado grande y se repite después con las respuestas escritas de antemano](media/0.4.1/entrada.jpg)](media/0.4.1/entrada.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -339,7 +339,7 @@ Un generador entrega un valor con `yield`, se queda en pausa y continúa donde e
 
 Este ejemplo saca números primos de una lista que no termina nunca:
 
-[![Tres funciones encadenadas: una pide primos, otra los busca y otra genera los números, pausándose y reanudándose](media/0.4.0/generadores.jpg)](media/0.4.0/generadores.mp4)
+[![Tres funciones encadenadas: una pide primos, otra los busca y otra genera los números, pausándose y reanudándose](media/0.4.1/generadores.jpg)](media/0.4.1/generadores.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -349,7 +349,7 @@ Leyendo el código parece que cada función corre de principio a fin, y en reali
 
 **⋯ → Exportar la animación** la guarda en un solo archivo que se abre en cualquier navegador, sin VS Code, sin Python y sin conexión.
 
-[![Guardar la animación como una página web y abrirla en un navegador con los mismos controles](media/0.4.0/exportar.jpg)](media/0.4.0/exportar.mp4)
+[![Guardar la animación como una página web y abrirla en un navegador con los mismos controles](media/0.4.1/exportar.jpg)](media/0.4.1/exportar.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
@@ -361,7 +361,7 @@ Un vídeo se ve al ritmo de quien lo grabó. En la página exportada, quien la r
 
 Una herramienta así solo vale si lo que enseña es lo que pasa. Por eso, después de cada animación, CodeAnimator ejecuta la función otra vez, ahora sin observarla, y comprueba que el resultado, la salida y las llamadas son los mismos. Si coinciden, en **⋯** pone **✓ verificado**.
 
-[![El menú con la marca de verificado tras animar una ordenación y tras animar un sorteo que usa el azar](media/0.4.0/verificado.jpg)](media/0.4.0/verificado.mp4)
+[![El menú con la marca de verificado tras animar una ordenación y tras animar un sorteo que usa el azar](media/0.4.1/verificado.jpg)](media/0.4.1/verificado.mp4)
 
 <sub>Pulsa la imagen para ver el vídeo.</sub>
 
